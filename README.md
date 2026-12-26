@@ -6,6 +6,40 @@
 
 ---
 
+## 核心结果图解（Visual Highlights）
+
+### 1. 五阶段三维工艺路线与标称几何设计规范
+采用 1/4 对称胞元完成 88° 梯形硅鳍、$-500\text{ MPa}$ STI 浅槽隔离、三步硼阱/PTS 注入、$\text{EOT}=0.91\text{ nm}$ 高 $k$ 金属栅、四向 $30^\circ$ Halo 晕环与菱形抬升 Si:C 源漏外延（沟道单轴拉应力 $S_{xx}=+196\text{ MPa}$）全流程建模：
+
+![Intel 22 nm 工艺路线与几何规范](./docs/figures/fig01_intel22nm_process_flow_and_cell_schematic.png)
+
+### 2. 阶段五三维成品结构（实心 STI / 半透明 STI / 剥离露鳍三联视角）
+双次镜像还原完整单鳍三维体硅 FinFET，清晰呈现三面环栅、偏移/主侧墙、菱形抬升源漏与亚鳍穿通阻挡区：
+
+![三维成品三联视角](./docs/figures/fig06_stage5_3d_final_structure_3views.png)
+
+### 3. 三维贴体四面体网格深度特写
+整鳍网格含 `162,272` 顶点 / `961,452` 单元（`0` 非 Delaunay 体单元），硅/栅氧界面实施 `0.2 nm / 1.1×` 渐扩加密，亚鳍自适应下界延伸至 `59 nm`：
+
+![三维贴体网格特写](./docs/figures/fig07_3d_mesh_curved_top_and_channel.png)
+
+### 4. Intel 22 nm 标称直流转移特性（$\Phi_M = 4.33\text{ eV}$）
+精准对齐 Intel 22 nm HP 关态漏电窗口：$V_{\text{th,cc}} = 0.1815 / 0.1642\text{ V}$、$\text{DIBL} = 23.04\text{ mV/V}$、$SS_{\min} = 65.12 / 65.91\text{ mV/dec}$、$I_{\text{off}} = 7.281 / 13.611\text{ nA/}\mu\text{m}$、$I_{\text{on,sat}} = 0.8606\text{ mA/}\mu\text{m}$（开关比 $6.32\times 10^4$）：
+
+![直流转移特性](./docs/figures/fig10_dc_idvg_transfer_clean.png)
+
+### 5. 饱和开态载流子输运矢量、速度饱和与密度梯度量子暗区
+XZ 纵截面展示源→漏电子流线、漏端速度饱和与 $0.945\text{ MV/cm}$ 强场峰；YZ 露鳍放大直观呈现 Density-Gradient 量子势诱导的 `0.5–1.0 nm` 界面量子暗区与电荷质心内移：
+
+![饱和开态输运与量子暗区](./docs/figures/fig18_micro_onstate_transport_quantum_4panel.png)
+
+### 6. 四端 Mixed-Mode 交流高频特性与动态开关 FoM 总览
+含空穴 4 方程复数 AC 求解实现 `0.0000%` 电容守恒，实测寄生占比 `40.58%`、饱和密勒比 `18.32%`、$\tau_{\text{CV/I}} = 0.7642\text{ ps}$、$\tau_Q = 0.5556\text{ ps}$、$E_{\text{dyn}} = 19.993\text{ aJ/fin}$、全频实测截止频率 $f_T = 415.94\text{ GHz}$：
+
+![高频截止频率与动态 FoM 总览](./docs/figures/fig22_ac_h21_bode_ft_and_fom_summary.png)
+
+---
+
 ## 目录树总览
 
 ```text
