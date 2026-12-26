@@ -1,0 +1,60 @@
+# Sentaurus layout information - Thu Sep 26 02:19:56 PDT 2013
+# version - G-2012.06-SP3.338182 (Production)
+# file: /remote/tdfm4/arupsaha/DB/AppLibUpdate-I2013.12/3d_finfet-I2013.12-DEV/FinSRAM.gds
+# cell: SRAM
+# Cell transform info - 1.0 0.0 0 0.0 0.0
+default winding 1
+layout new SRAM -dbu 1e-11
+layer add 0:0
+layer configure 0:0 -name FIN -fill #ff0000 -pattern fill12 -outline #ff0000 -lineStyle solid -lineWidth 1 
+layer add 1:0
+layer configure 1:0 -name GATE -fill #00ff00 -pattern fill12-a -outline #00ff00 -lineStyle solid -lineWidth 1 
+layer add 2:0
+layer configure 2:0 -name CONTACT -fill #0000ff -pattern fill12-b -outline #0000ff -lineStyle solid -lineWidth 1 
+layer add 3:0
+layer configure 3:0 -name NWELL -fill #ffff00 -pattern fill12-c -outline #ffff00 -lineStyle solid -lineWidth 1 
+gauge add {125.5 65.0 125.5 0.0} TN2D
+rectangle -layer 0:0 { 115.49 -10.01 135.51 75.01 }
+rectangle -layer 1:0 { 115.49 52.5 135.51 75.01 }
+rectangle -layer 2:0 { 115.49 -10.01 135.51 10.0 }
+gauge add {197.5 65.0 197.5 0.0} TP2D
+rectangle -layer 0:0 { 187.49 -10.01 207.51 75.01 }
+rectangle -layer 1:0 { 187.49 52.5 207.51 75.01 }
+rectangle -layer 2:0 { 187.49 -10.01 207.51 10.0 }
+rectangle -layer 3:0 { 187.49 -10.01 207.51 75.01 }
+highlight add {0.0 0.0 487.0 260.0} SRAM6T
+polygon -layer 0:0 { 134.0 -10.01 134.0 270.0 117.0 270.0 117.0 -10.01 } 
+polygon -layer 0:0 { 206.0 -10.01 206.0 194.3 189.0 194.3 189.0 -10.01 } 
+polygon -layer 0:0 { 282.0 64.3 299.0 64.3 299.0 270.0 282.0 270.0 } 
+polygon -layer 0:0 { 370.0 -10.01 370.0 270.0 353.0 270.0 353.0 -10.01 } 
+polygon -layer 0:0 { 420.0 -10.01 420.0 270.0 403.0 270.0 403.0 -10.01 } 
+polygon -layer 0:0 { 84.0 -10.01 84.0 270.0 67.0 270.0 67.0 -10.01 } 
+polygon -layer 1:0 { -10.01 182.5 142.0 182.5 142.0 207.5 -10.01 207.5 } 
+polygon -layer 1:0 { 176.0 182.5 453.0 182.5 453.0 207.5 176.0 207.5 } 
+polygon -layer 1:0 { 34.0 52.5 311.0 52.5 311.0 77.5 34.0 77.5 } 
+polygon -layer 1:0 { 497.01 77.5 345.0 77.5 345.0 52.5 497.01 52.5 } 
+polygon -layer 2:0 { 0.0 184.3 25.0 184.3 25.0 210.3 0.0 210.3 } 
+polygon -layer 2:0 { 155.0 -10.01 155.0 10.0 46.0 10.0 46.0 -10.01 } 
+polygon -layer 2:0 { 176.0 140.0 230.0 140.0 230.0 194.3 176.0 194.3 } 
+polygon -layer 2:0 { 224.0 -10.01 224.0 10.0 182.0 10.0 182.0 -10.01 } 
+polygon -layer 2:0 { 252.0 120.0 424.0 120.0 424.0 140.0 252.0 140.0 } 
+polygon -layer 2:0 { 252.0 63.75 311.0 63.75 311.0 120.0 252.0 120.0 } 
+polygon -layer 2:0 { 263.0 250.0 305.0 250.0 305.0 270.0 263.0 270.0 } 
+polygon -layer 2:0 { 332.0 250.0 441.0 250.0 441.0 270.0 332.0 270.0 } 
+polygon -layer 2:0 { 430.0 -10.01 430.0 10.0 392.0 10.0 392.0 -10.01 } 
+polygon -layer 2:0 { 460.0 53.3 485.0 53.3 485.0 74.3 460.0 74.3 } 
+polygon -layer 2:0 { 55.0 250.0 95.0 250.0 95.0 270.0 55.0 270.0 } 
+polygon -layer 2:0 { 63.0 120.0 230.0 120.0 230.0 140.0 63.0 140.0 } 
+polygon -layer 3:0 { 335.25 -10.01 335.25 270.0 151.0 270.0 151.0 -10.01 } 
+highlight add {100.5 0.0 125.5 65.0} TN
+polygon -layer 0:0 { 117.0 75.01 117.0 -10.01 134.0 -10.01 134.0 75.01 } 
+polygon -layer 1:0 { 90.49 52.5 135.51 52.5 135.51 75.01 90.49 75.01 } 
+polygon -layer 2:0 { 90.49 -10.01 135.51 -10.01 135.51 10.0 90.49 10.0 } 
+highlight add {151.0 0.0 197.5 65.0} TP
+polygon -layer 0:0 { 189.0 75.01 189.0 -10.01 206.0 -10.01 206.0 75.01 } 
+polygon -layer 1:0 { 140.99 52.5 207.51 52.5 207.51 75.01 140.99 75.01 } 
+polygon -layer 2:0 { 140.99 -10.01 155.0 -10.01 155.0 10.0 140.99 10.0 } 
+polygon -layer 2:0 { 207.51 10.0 182.0 10.0 182.0 -10.01 207.51 -10.01 } 
+polygon -layer 3:0 { 151.0 75.01 151.0 -10.01 207.51 -10.01 207.51 75.01 } 
+select clear
+catch {view default }
