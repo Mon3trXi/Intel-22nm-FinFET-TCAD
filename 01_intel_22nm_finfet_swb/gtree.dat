@@ -1,0 +1,251 @@
+# Copyright (C) 1994-2023 Synopsys Inc.
+# swbtree vcurrent, saved by spp
+
+# --- simulation flow
+sprocess sprocess "" {}
+sprocess ZCut "0.008" {0.008} V
+sprocess tox "0.0006" {0.0006} V
+sprocess thk "0.002" {0.002} V
+sprocess Delta_Lg "0.02" {0.005} V
+sprocess Delta_W "0" {-0.009} V
+sprocess channel "100" {100} V
+sprocess SiliconAngle "88" {84 86 88 90} V
+sprocess HFin "0.034" {0.026 0.034 0.042 0.050} V
+sprocess HaloDose "8e12" {0 4e12 8e12 1.6e13} V
+sprocess VtDose "1e13" {3e12 1e13 2e13 5e13} V
+sprocess HaloEnergy "5" {5} V
+sprocess Domain "TN" {TN} R
+sprocess Poly "1" {1} R+
+sprocess Ext "1" {1} R+
+sprocess SD "1" {1} R+
+sprocess DeviceMesh "1" {1} R+
+snmesh snmesh "-u" {}
+sdevice sdevice "" {}
+sdevice Vgg "0.8" {0.8} V
+sdevice pSTICharge "0" {0} V
+sdevice WF "4.33" {4.33 4.33_IdVd} R
+sdevice_ac sdevice "" {}
+# --- variables
+# --- scenarios and parameter specs
+scenario default ZCut ""
+scenario default tox ""
+scenario default thk ""
+scenario default Delta_Lg ""
+scenario default Delta_W ""
+scenario default channel ""
+scenario default SiliconAngle ""
+scenario default HFin ""
+scenario default HaloDose ""
+scenario default VtDose ""
+scenario default HaloEnergy ""
+scenario default Domain ""
+scenario default Poly ""
+scenario default Ext ""
+scenario default SD ""
+scenario default DeviceMesh ""
+scenario default Vgg ""
+scenario default pSTICharge ""
+scenario default WF ""
+# --- simulation tree
+0 1 0 {} {default} 0
+1 2 1 {0.008} {default} 0
+2 3 2 {0.0006} {default} 0
+3 4 3 {0.002} {default} 0
+4 5 4 {0.005} {default} 0
+5 7 5 {-0.009} {default} 0
+6 567 7 {100} {default} 0
+7 9000 567 {88} {default} 0
+8 8000 9000 {0.034} {default} 0
+9 568 8000 {8e12} {default} 0
+10 569 568 {1e13} {default} 0
+11 10 569 {5} {default} 0
+12 15 10 {TN} {default} 0
+13 23 15 {1} {default} 0
+14 31 23 {1} {default} 0
+15 39 31 {1} {default} 0
+16 47 39 {1} {default} 0
+17 503 47 {} {default} 0
+18 483 503 {} {default} 0
+19 481 483 {0.8} {default} 0
+20 600 481 {0} {default} 0
+21 601 600 {4.33} {default} 0
+22 1101 601 {} {default} 0
+21 602 600 {4.33_IdVd} {default} 0
+10 609 568 {3e12} {default} 0
+11 610 609 {5} {default} 0
+12 611 610 {TN} {default} 0
+13 612 611 {1} {default} 0
+14 613 612 {1} {default} 0
+15 614 613 {1} {default} 0
+16 615 614 {1} {default} 0
+17 616 615 {} {default} 0
+18 617 616 {} {default} 0
+19 618 617 {0.8} {default} 0
+20 620 618 {0} {default} 0
+21 619 620 {4.33} {default} 0
+10 6201 568 {2e13} {default} 0
+11 6202 6201 {5} {default} 0
+12 621 6202 {TN} {default} 0
+13 622 621 {1} {default} 0
+14 623 622 {1} {default} 0
+15 624 623 {1} {default} 0
+16 625 624 {1} {default} 0
+17 626 625 {} {default} 0
+18 627 626 {} {default} 0
+19 628 627 {0.8} {default} 0
+20 6203 628 {0} {default} 0
+21 629 6203 {4.33} {default} 0
+10 6301 568 {5e13} {default} 0
+11 6302 6301 {5} {default} 0
+12 631 6302 {TN} {default} 0
+13 632 631 {1} {default} 0
+14 633 632 {1} {default} 0
+15 634 633 {1} {default} 0
+16 635 634 {1} {default} 0
+17 636 635 {} {default} 0
+18 637 636 {} {default} 0
+19 638 637 {0.8} {default} 0
+20 6303 638 {0} {default} 0
+21 639 6303 {4.33} {default} 0
+9 7100 8000 {0} {default} 0
+10 7101 7100 {1e13} {default} 0
+11 7102 7101 {5} {default} 0
+12 711 7102 {TN} {default} 0
+13 712 711 {1} {default} 0
+14 713 712 {1} {default} 0
+15 714 713 {1} {default} 0
+16 715 714 {1} {default} 0
+17 716 715 {} {default} 0
+18 717 716 {} {default} 0
+19 718 717 {0.8} {default} 0
+20 7103 718 {0} {default} 0
+21 719 7103 {4.33} {default} 0
+9 7200 8000 {4e12} {default} 0
+10 7201 7200 {1e13} {default} 0
+11 7202 7201 {5} {default} 0
+12 721 7202 {TN} {default} 0
+13 722 721 {1} {default} 0
+14 723 722 {1} {default} 0
+15 724 723 {1} {default} 0
+16 725 724 {1} {default} 0
+17 726 725 {} {default} 0
+18 727 726 {} {default} 0
+19 728 727 {0.8} {default} 0
+20 7203 728 {0} {default} 0
+21 729 7203 {4.33} {default} 0
+9 7300 8000 {1.6e13} {default} 0
+10 7301 7300 {1e13} {default} 0
+11 7302 7301 {5} {default} 0
+12 731 7302 {TN} {default} 0
+13 732 731 {1} {default} 0
+14 733 732 {1} {default} 0
+15 734 733 {1} {default} 0
+16 735 734 {1} {default} 0
+17 736 735 {} {default} 0
+18 737 736 {} {default} 0
+19 738 737 {0.8} {default} 0
+20 7303 738 {0} {default} 0
+21 739 7303 {4.33} {default} 0
+8 8100 9000 {0.026} {default} 0
+9 8101 8100 {8e12} {default} 0
+10 8102 8101 {1e13} {default} 0
+11 8103 8102 {5} {default} 0
+12 811 8103 {TN} {default} 0
+13 812 811 {1} {default} 0
+14 813 812 {1} {default} 0
+15 814 813 {1} {default} 0
+16 815 814 {1} {default} 0
+17 816 815 {} {default} 0
+18 817 816 {} {default} 0
+19 818 817 {0.8} {default} 0
+20 8104 818 {0} {default} 0
+21 819 8104 {4.33} {default} 0
+8 8200 9000 {0.042} {default} 0
+9 8201 8200 {8e12} {default} 0
+10 8202 8201 {1e13} {default} 0
+11 8203 8202 {5} {default} 0
+12 821 8203 {TN} {default} 0
+13 822 821 {1} {default} 0
+14 823 822 {1} {default} 0
+15 824 823 {1} {default} 0
+16 825 824 {1} {default} 0
+17 826 825 {} {default} 0
+18 827 826 {} {default} 0
+19 828 827 {0.8} {default} 0
+20 8204 828 {0} {default} 0
+21 829 8204 {4.33} {default} 0
+8 8300 9000 {0.050} {default} 0
+9 8301 8300 {8e12} {default} 0
+10 8302 8301 {1e13} {default} 0
+11 8303 8302 {5} {default} 0
+12 831 8303 {TN} {default} 0
+13 832 831 {1} {default} 0
+14 833 832 {1} {default} 0
+15 834 833 {1} {default} 0
+16 835 834 {1} {default} 0
+17 836 835 {} {default} 0
+18 837 836 {} {default} 0
+19 838 837 {0.8} {default} 0
+20 8304 838 {0} {default} 0
+21 839 8304 {4.33} {default} 0
+7 9100 567 {84} {default} 0
+8 9101 9100 {0.034} {default} 0
+9 9102 9101 {8e12} {default} 0
+10 9103 9102 {1e13} {default} 0
+11 9104 9103 {5} {default} 0
+12 911 9104 {TN} {default} 0
+13 912 911 {1} {default} 0
+14 913 912 {1} {default} 0
+15 914 913 {1} {default} 0
+16 915 914 {1} {default} 0
+17 916 915 {} {default} 0
+18 917 916 {} {default} 0
+19 918 917 {0.8} {default} 0
+20 9105 918 {0} {default} 0
+21 919 9105 {4.33} {default} 0
+7 9200 567 {86} {default} 0
+8 9201 9200 {0.034} {default} 0
+9 9202 9201 {8e12} {default} 0
+10 9203 9202 {1e13} {default} 0
+11 9204 9203 {5} {default} 0
+12 921 9204 {TN} {default} 0
+13 922 921 {1} {default} 0
+14 923 922 {1} {default} 0
+15 924 923 {1} {default} 0
+16 925 924 {1} {default} 0
+17 926 925 {} {default} 0
+18 927 926 {} {default} 0
+19 928 927 {0.8} {default} 0
+20 9205 928 {0} {default} 0
+21 929 9205 {4.33} {default} 0
+7 9300 567 {90} {default} 0
+8 9301 9300 {0.034} {default} 0
+9 9302 9301 {8e12} {default} 0
+10 9303 9302 {1e13} {default} 0
+11 9304 9303 {5} {default} 0
+12 931 9304 {TN} {default} 0
+13 932 931 {1} {default} 0
+14 933 932 {1} {default} 0
+15 934 933 {1} {default} 0
+16 935 934 {1} {default} 0
+17 936 935 {} {default} 0
+18 937 936 {} {default} 0
+19 938 937 {0.8} {default} 0
+20 9305 938 {0} {default} 0
+21 939 9305 {4.33} {default} 0
+22 1113 939 {} {default} 0
+8 10101 9300 {0.042} {default} 0
+9 10102 10101 {4e12} {default} 0
+10 10103 10102 {1e13} {default} 0
+11 10104 10103 {5} {default} 0
+12 1011 10104 {TN} {default} 0
+13 1012 1011 {1} {default} 0
+14 1013 1012 {1} {default} 0
+15 1014 1013 {1} {default} 0
+16 1015 1014 {1} {default} 0
+17 1016 1015 {} {default} 0
+18 1017 1016 {} {default} 0
+19 1018 1017 {0.8} {default} 0
+20 10105 1018 {0} {default} 0
+21 1019 10105 {4.33} {default} 0
+22 1114 1019 {} {default} 0

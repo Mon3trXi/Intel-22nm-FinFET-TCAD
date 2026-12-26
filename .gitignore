@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sentaurus TCAD runtime / binary / lock outputs
+*.tdr
+*.plt
+*.sav
+*.log
+*.out
+*.sta
+*.lock
+.database*
+.history
+.status*
+SVisualTcl.log*
+pp*_fps.cmd
+pp*_des.cmd
+pp*_des.par
+n*_msh.cmd
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.bak

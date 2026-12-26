@@ -1,0 +1,13 @@
+# Enforce Unix LF for all Sentaurus TCAD scripts, configs, Python, and Markdown
+* text=auto eol=lf
+*.cmd text eol=lf
+*.par text eol=lf
+*.mac text eol=lf
+*.tcl text eol=lf
+*.dat text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.diff text eol=lf
+*.gds binary

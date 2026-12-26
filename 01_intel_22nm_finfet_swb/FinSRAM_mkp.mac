@@ -1,0 +1,20 @@
+# Sentaurus markup information - Mon Jan 23 11:57:26 PST 2012
+# version - D-2010.06-4.243381 (Production)
+default winding 1
+layout open FinSRAM.gds SRAM
+cell transform 1.0 0.0 0 0.0 0.0
+layer add 0:0
+layer configure 0:0 -name FIN -fill #ff0000 -pattern fill12 -outline #ff0000 -lineStyle solid -lineWidth 1 
+layer add 1:0
+layer configure 1:0 -name GATE -fill #00ff00 -pattern fill12-a -outline #00ff00 -lineStyle solid -lineWidth 1 
+layer add 2:0
+layer configure 2:0 -name CONTACT -fill #0000ff -pattern fill12-b -outline #0000ff -lineStyle solid -lineWidth 1 
+layer add 3:0
+layer configure 3:0 -name NWELL -fill #ffff00 -pattern fill12-c -outline #ffff00 -lineStyle solid -lineWidth 1 
+highlight add {-260.0 336.5 -130.0 386.5} TN
+highlight add {-260.0 243.0 -130.0 336.0} TP
+stretch add {-205.0 159.0 -205.0 473.0} GateWidth
+stretch add {44.0 356.0 -273.0 356.0} NFinWidth
+stretch add {39.0 285.0 -276.0 285.0} PFinWidth
+select clear
+catch {view default }

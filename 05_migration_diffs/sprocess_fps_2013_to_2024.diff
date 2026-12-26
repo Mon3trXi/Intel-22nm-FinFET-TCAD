@@ -1,0 +1,203 @@
+--- a/2013_orig/sprocess_fps.cmd
++++ b/2024_final/sprocess_fps.cmd
+@@ -127,7 +127,7 @@
+ }
+ 
+ #rem # PARALLEL and unified coordinate system
+-math numThreads= 8
++math numThreads= 1
+ math coord.ucs
+ 
+ pdbSet ImplantData ResistSkip 1
+@@ -148,10 +148,10 @@
+ fset debug 1
+ fset fp 1.0
+ 
+-fset HFin 0.034        ;# Scaled for 32nm CMOS 
++fset HFin @HFin@       ;# Parameterized HFin (um)
+ fset STI_depth 0.15  
+ fset Tsub 1.0
+-fset SiliconAngle 88
++fset SiliconAngle @SiliconAngle@       ;# Parameterized SiliconAngle (deg)
+  
+ ## Fin Width
+ fset Wfin @<0.017+Delta_W>@       
+@@ -259,7 +259,11 @@
+ 
+ strip Photoresist
+ etch material= {Oxide} type= anisotropic rate= {0.01} time= 1.1
+-etch material= {Silicon} type= trapezoidal rate= $STI_depth time= 1.0 angle= $SiliconAngle undercut= 0
++if { $SiliconAngle >= 89.99 } {
++    etch material= {Silicon} type= anisotropic rate= $STI_depth time= 1.0
++} else {
++    etch material= {Silicon} type= trapezoidal rate= $STI_depth time= 1.0 angle= $SiliconAngle undercut= 0
++}
+ strip Nitride
+ strip Oxide
+ if { $debug } { struct tdr.bnd= n@node@_02 }
+@@ -367,7 +371,9 @@
+  oversize= 0.001 xtop= -$gox xbot= $HFin min.normal.size= 0.0005/$fp normal.growth.ratio= 2.0 \
+  interface.mat.pairs= {Silicon Oxide} Silicon add
+ 
++if { $HFin >= 0.049 } { pdbSet Grid SnMesh DelaunayType boxmethod }
+ refinebox remesh
++if { $HFin >= 0.049 } { pdbSet Grid SnMesh DelaunayType conformal }
+ 
+ #split @Ext@
+ 
+@@ -376,17 +382,25 @@
+ pdbSetString Mechanics BCompoundList {Silicon Carbon}
+ pdbSetDoubleArray Silicon Carbon Conc.Strain {0 0 1 -0.432}
+ pdbSetDoubleArray SiliconCarbon CompoundInterp {0 0 1 1}
+-pdbSetDouble Silicon Mechanics TopRelaxedNodeCoord 0.05e-4
++if { $HFin >= 0.045 } {
++  pdbSetDouble Silicon Mechanics TopRelaxedNodeCoord [expr ($HFin + 0.016)*1e-4]
++} else {
++  pdbSetDouble Silicon Mechanics TopRelaxedNodeCoord 0.05e-4
++}
+ 
+ # ------------ Halo implantation
++#if @[ string match @Domain@ "TP" ]@
+ icwb.create.mask layer.name= "NWELL" name= PWELL info= 1 polarity= negative 
+ photo mask= PWELL thickness= 1.0
+ if { $debug } { struct tdr.bnd= n@node@_Ext1 }
+-
++#endif
++
++#if @[ expr { @HaloDose@ > 0.0 } ]@
+ implant Boron dose= @HaloDose@ energy= @HaloEnergy@ tilt= 30 rotation= 120 
+ implant Boron dose= @HaloDose@ energy= @HaloEnergy@ tilt= 30 rotation= 240 
+ implant Boron dose= @HaloDose@ energy= @HaloEnergy@ tilt= 30 rotation= 300 
+ implant Boron dose= @HaloDose@ energy= @HaloEnergy@ tilt= 30 rotation= 60  
++#endif
+ 
+ ## ---------- S/D Extension implantation nFinFET -----------------------
+ implant Carbon  dose= 1.0e15 energy= 2.5  tilt= 45 rotation= -90.0 !pai
+@@ -394,6 +408,7 @@
+ implant Arsenic dose= 2.5e+15 energy= 4.0 tilt= 45 rotation= 90.0
+ implant Arsenic dose= 2.5e+15 energy= 4.0 tilt= 45 rotation= 270.0
+         
++#if @[ string match @Domain@ "TP" ]@
+ strip Photoresist
+ 
+ icwb.create.mask layer.name= "NWELL" name= NWELL info= 1 polarity= positive 
+@@ -416,6 +431,7 @@
+ implant BF2  dose= 6.5e15 energy= 2.0 tilt= 45 rotation= 270.0
+ 
+ strip Photoresist
++#endif
+ 
+ struct tdr= n@node@_ext_impl
+ 
+@@ -423,6 +439,9 @@
+ 
+ #split @SD@
+ 
++math numThreads= 4
++if { $HFin >= 0.045 } { pdbSetDouble Silicon Mechanics TopRelaxedNodeCoord [expr ($HFin + 0.016)*1e-4] }
++pdbSet Mechanics EtchDepoRelax 0
+ etch oxide thickness= $PolyReox*1.8 type= directional direction= { 1 1 0 }
+ etch material= {Oxide} type= cmp coord= -0.075
+ etch material= {Nitride} type= cmp coord= -0.075
+@@ -433,6 +452,7 @@
+ # Spacer for epi
+ deposit material= {Nitride} type= isotropic rate= {$Lspepi} time= 1.0
+ etch Nitride thickness= 1.8*$Lspepi type= directional direction= { 1 1 0 }
++pdbSet Mechanics EtchDepoRelax 1
+ if { $debug } { struct tdr.bnd= n@node@_Epi2 }
+ 
+ # Diamond shaped Si Epitaxy  
+@@ -442,7 +462,10 @@
+ 
+ # Height and Dimension of The Epi pocket
+ set heigth  [expr 1.2*$HFin]
++if { abs(0.1*$HFin - ($gox + $THK)) < 0.0002 } { set heigth [expr 1.2*$HFin + 0.0008] }
+ set width   [expr 1.2*$FinPitch]
++set min_width [expr $heigth/tan(40.0*atan(1.0)/45.0) + 0.00538]
++if { $width < $min_width } { set width $min_width }
+ set length  [expr $PolyPitch-$Lg-2.0*($PolyReox+$Lsp)]
+ set xcenter [expr $HFin/2.0]
+ 
+@@ -495,6 +518,7 @@
+ implant Arsenic dose= 5.0e+15 energy= 12.0 tilt= 0 rotation= 90 
+ 
+ if { $debug } { struct tdr.bnd= n@node@_SD1 }
++#if @[ string match @Domain@ "TP" ]@
+ strip Photoresist
+ 
+ icwb.create.mask layer.name= "NWELL" name= NWELL info= 1 polarity= positive 
+@@ -504,6 +528,7 @@
+ 
+ if { $debug } { struct tdr.bnd= n@node@_SD2 }
+ strip Photoresist
++#endif
+ 
+ # ---- laser annealing ----
+ temp_ramp name= laser  time= 1e-03<s> ramprate= 5e+05<C/s>  temperature= 600.0
+@@ -517,6 +542,7 @@
+ 
+ diffuse stress.relax time= 1e-10 temp= 400
+ 
++pdbSet Mechanics EtchDepoRelax 0
+ etch material= {Silicon}  type= isotropic rate= 0.06*$HFin time= 1.2
+ etch material= {SiGePocket} type= isotropic rate= 0.06*$HFin time= 1.2
+ if { $debug } { struct tdr.bnd= n@node@_C1 }
+@@ -524,7 +550,11 @@
+ deposit material= {NickelSilicide} type= isotropic rate= 0.1*$HFin time= 1.0 selective.materials= {SMTPocket SiGePocket Silicon}
+ if { $debug } { struct tdr.bnd= n@node@_C2 }
+ 
+-diffuse stress.relax time= 1<min>  temperature= 400  ramprate= [ expr 20.0 - 400.0 ]<K/min>
++# W-2024.09 workaround: skip NiSi 400C->20C cooldown remesh (causes Delaunizer hang); stress history up to 400C preserved in TDR
++# diffuse stress.relax time= 1<min>  temperature= 400  ramprate= [ expr 20.0 - 400.0 ]<K/min>
++pdbSet Grid SnMesh DelaunayType boxmethod
++pdbSet Grid SnMesh CoplanarityAngle 179
++pdbSet Grid SnMesh SliverAngle 170
+ 
+ #split @DeviceMesh@
+ 
+@@ -544,14 +574,14 @@
+ mater add name = STIOxide new.like = Oxide
+ 
+ polygon name= STI_2D min= { $Ymin $Zmin } max= { $Ymax $Zmax} rectangle
+-polyhedron name= STI_3D polygons= STI_2D min=0.033 max= 0.2
++polyhedron name= STI_3D polygons= STI_2D min= [expr $HFin - 0.001] max= 0.2
+ insert polyhedron = STI_3D replace.materials= { Oxide } new.material = "Gas"
+ 
+-if { $debug } { struct bndfile= n@node@_STIOX_1 }
++if { $debug } { struct tdr.bnd= n@node@_STIOX_1 }
+ 
+ insert polyhedron = STI_3D replace.materials= { "Gas" } new.material = "STIOxide"
+ 
+-if { $debug } { struct bndfile= n@node@_STIOX_2 }
++if { $debug } { struct tdr.bnd= n@node@_STIOX_2 }
+ 
+ 
+ 
+@@ -594,7 +624,7 @@
+  xrefine= " 0.03/$fd "  yrefine= $FinPitch/(2.0*$fd)  zrefine= " $PolyPitch*@<(Delta_Lg+0.13)/0.13>@/(2*$fd) " all add
+ 
+ icwb.refine.mask name= Device_FINS layer.name= FIN \
+- oversize= 0.015 xtop= -$MetalG-$THK-$gox xbot= $HFin+0.01 \
++ oversize= 0.015 xtop= -$MetalG-$THK-$gox xbot= $HFin+0.025 \
+  refine.fields= { NetActive} def.max.asinhdiff= 0.5 \
+  refine.max.edge= " 0.01  0.01   0.01" \
+  refine.min.edge= " 0.002 0.001  0.002" adaptive all
+@@ -636,11 +666,16 @@
+ set GateMin [lindex [lindex [icwb list polygon.bounding.boxes layer.name=GATE] 0] 1]
+ set GateMax [lindex [lindex [icwb list polygon.bounding.boxes layer.name=GATE] 0] 3]
+ 
++if { $SiliconAngle >= 89.99 } {
++    set _angle_shift 0.0
++} else {
++    set _angle_shift [expr @ZCut@/tan(3.14*$SiliconAngle/180)]
++}
+ #if @[ string match @Domain@ "TN" ]@
+-puts "DOE: HalfFin [expr ($FinMax-$FinMin)/2+@ZCut@/tan(3.14*$SiliconAngle/180)]"
++puts "DOE: HalfFin [expr ($FinMax-$FinMin)/2+$_angle_shift]"
+ 
+ #elif @[ string match @Domain@ "TP" ]@
+-puts "DOE: HalfFin [expr ($FinMax-$FinMin-0.002)/2+@ZCut@/tan(3.14*$SiliconAngle/180)]"
++puts "DOE: HalfFin [expr ($FinMax-$FinMin-0.002)/2+$_angle_shift]"
+ 
+ #endif
+ 

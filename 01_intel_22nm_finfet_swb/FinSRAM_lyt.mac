@@ -1,0 +1,35 @@
+# Sentaurus layout information - Mon Jan 23 13:34:57 PST 2012
+# version - D-2010.06-4.243381 (Production)
+# file: /remote/tcad_cae_hp1/hywong/DB/ApplicationNotes/DeviceMC/new/stage3/newer/25nmFinFETMC_rightscale8/FinSRAM.gds
+# cell: SRAM
+# Cell transform info - 1.0 0.0 0 0.0 0.0
+default winding 1
+layout new SRAM -dbu 1e-11
+layer add 0:0
+layer configure 0:0 -name FIN -fill #ff0000 -pattern fill12 -outline #ff0000 -lineStyle solid -lineWidth 1 
+layer add 1:0
+layer configure 1:0 -name GATE -fill #00ff00 -pattern fill12-a -outline #00ff00 -lineStyle solid -lineWidth 1 
+layer add 2:0
+layer configure 2:0 -name CONTACT -fill #0000ff -pattern fill12-b -outline #0000ff -lineStyle solid -lineWidth 1 
+layer add 3:0
+layer configure 3:0 -name NWELL -fill #ffff00 -pattern fill12-c -outline #ffff00 -lineStyle solid -lineWidth 1 
+highlight add {-260.0 336.5 -130.0 386.5} TN
+stretch add {-205.0 159.0 -205.0 473.0} GateWidth
+stretch add {-273.0 356.0 44.0 356.0} NFinWidth
+polygon -layer 0:0 { -119.99 370.0 -270.0 370.0 -270.0 353.0 -119.99 353.0 } 
+polygon -layer 1:0 { -207.5 396.51 -207.5 326.49 -182.5 326.49 -182.5 396.51 } 
+polygon -layer 2:0 { -140.0 396.51 -140.0 326.49 -120.0 326.49 -120.0 396.51 } 
+polygon -layer 2:0 { -270.0 396.51 -270.0 332.0 -250.0 332.0 -250.0 396.51 } 
+polygon -layer 3:0 { -119.99 335.25 -270.0 335.25 -270.0 326.49 -119.99 326.49 } 
+highlight add {-260.0 243.0 -130.0 336.0} TP
+stretch add {-205.0 159.0 -205.0 473.0} GateWidth
+stretch add {-276.0 285.0 39.0 285.0} PFinWidth
+polygon -layer 0:0 { -119.99 299.0 -270.0 299.0 -270.0 282.0 -119.99 282.0 } 
+polygon -layer 1:0 { -207.5 346.01 -207.5 232.99 -182.5 232.99 -182.5 346.01 } 
+polygon -layer 2:0 { -119.99 311.0 -120.0 311.0 -120.0 252.0 -119.99 252.0 } 
+polygon -layer 2:0 { -140.0 346.01 -140.0 252.0 -120.0 252.0 -120.0 346.01 } 
+polygon -layer 2:0 { -250.0 263.0 -250.0 305.0 -270.0 305.0 -270.0 263.0 } 
+polygon -layer 2:0 { -270.0 346.01 -270.0 332.0 -250.0 332.0 -250.0 346.01 } 
+polygon -layer 3:0 { -119.99 335.25 -270.0 335.25 -270.0 232.99 -119.99 232.99 } 
+select clear
+catch {view default }

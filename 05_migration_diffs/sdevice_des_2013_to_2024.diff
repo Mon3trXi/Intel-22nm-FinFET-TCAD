@@ -1,0 +1,40 @@
+--- a/2013_orig/sdevice_des.cmd
++++ b/2024_final/sdevice_des.cmd
+@@ -18,8 +18,8 @@
+ #endif
+ 
+ File {
+-  Grid      = "n@previous@_sano0_msh.tdr"
+-  Piezo     = "n@previous@_sano0_msh.tdr"
++  Grid      = "n@node|sprocess@_fps.tdr"
++  Piezo     = "n@node|sprocess@_fps.tdr"
+   Parameter = "@parameter@"
+   Plot      = "@tdrdat@"
+   Current   = "@plot@"
+@@ -29,7 +29,7 @@
+ Electrode {
+   
+ #if @[string match @Domain@ "TN"]@
+-  { Name= "gate"      Voltage= 0.0 workfunction= 4.2 }
++  { Name= "gate"      Voltage= 0.0 workfunction= 4.33 }
+ 
+ #elif @[string match @Domain@ "TP"]@
+   { Name= "gate"      Voltage= 0.0 workfunction= 4.9 }
+@@ -40,7 +40,7 @@
+   { Name= "substrate" Voltage= 0.0 }
+ }
+ 
+-Physics (region= "SMTPocket_1") {
++Physics (material= "Silicon") {
+   Mobility(
+     PhuMob
+     HighFieldSaturation( GradQuasiFermi )
+@@ -107,7 +107,7 @@
+   Iterations= 20
+   ExitOnFailure
+   method= ILS
+-  Number_Of_Threads= 8
++  Number_Of_Threads= 4
+ }
+ 
+ Solve {

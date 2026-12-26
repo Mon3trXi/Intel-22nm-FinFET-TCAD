@@ -1,0 +1,23 @@
+Material = "Silicon" {
+#include "Si.par"
+}
+
+/* Merged into Silicon_1 in n39 (Material="Silicon" above loads Si.par) */
+
+Material = "Oxide" {
+#include "Ox.par"
+}
+
+Material = "HfO2" {
+#include "HfO2.par"
+}
+
+Region = "STIOxide_1.1" {
+#include "Ox.par"
+}
+
+Region = "STIOxide_1.2" {
+#include "Ox.par"
+}
+
+         
