@@ -2,7 +2,7 @@
   "repo": "Intel_22nm_Bulk_nFinFET_TCAD_Source_Repo",
   "tcad_version": "Synopsys Sentaurus TCAD vW-2024.09",
   "total_files": 39,
-  "total_bytes": 330469,
+  "total_bytes": 331403,
   "files": [
     {
       "relpath": ".gitattributes",
@@ -349,8 +349,8 @@
       "relpath": "04_postprocess_and_viz/plot_intel22nm_monograph.py",
       "module": "04_postprocess_and_viz",
       "category": "python_tool",
-      "bytes": 64714,
-      "sha256": "676b40781b4fadb9797735f682db8b304e2373950711121512af5f94e289835e",
+      "bytes": 65648,
+      "sha256": "297dbdee2d437bd6c9f91bbbd07f6514ef85431a52abc83afe5e48178fe6f318",
       "encoding": "utf-8",
       "is_ascii": false,
       "is_lf": true,

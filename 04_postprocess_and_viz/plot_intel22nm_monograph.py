@@ -126,7 +126,7 @@ def make_fig01():
     fig = plt.figure(figsize=(15.5, 7.6), facecolor="white")
     gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.12)
 
-    # Left: 5-Stage 3D Process Flowchart
+    # Left: 5-Stage 3D Process Flowchart (minimalist IEEE academic monochrome/slate style)
     axL = fig.add_subplot(gs[0, 0])
     axL.set_xlim(0, 10)
     axL.set_ylim(0, 10.5)
@@ -134,38 +134,35 @@ def make_fig01():
     axL.set_title("(a) Intel 22 nm 体硅 nFinFET 五阶段全三维工艺路线", fontsize=12.5, fontweight="bold", pad=8)
 
     stages = [
-        ("阶段一：衬底、88° 梯形硅鳍、STI 与三步硼阱/PTS 注入",
-         "150 nm 深槽刻蚀 + (-500 MPa) STI 填槽回刻露鳍 34 nm + 180/60/15 keV 三步硼注入",
-         "#DBEAFE", "#1D4ED8"),
-        ("阶段二：高 k 金属栅叠层 (HKMG) 与偏移侧墙成形",
-         "0.6 nm SiO$_2$ + 2.0 nm HfO$_2$ (EOT=0.91 nm) + 4 nm TiN + 伪多晶硅栅 + 2+2 nm 侧墙",
-         "#DCFCE7", "#15803D"),
-        ("阶段三：晶格应变注册、四向 30° Halo 晕环与超浅延伸结",
-         "4×30° 5 keV B ($8\\times10^{12}$) + 2.5 keV C 共注入抑 TED + 45° 4 keV As ($2.5\\times10^{15}$) + 750°C",
-         "#FEF3C7", "#B45309"),
-        ("阶段四：菱形抬升 Si:C 源漏外延、激光退火与 NiSi 硅化物",
-         "40° 晶面 Si:C 外延 (As $1.5\\times10^{20}$/C $1.5\\times10^{21}$) + 12 keV As + 1100°C 激光退火 + 3.4 nm NiSi",
-         "#FCE7F3", "#BE185D"),
-        ("阶段五：后栅剥离、STIOxide 标记、贴体网格与整鳍镜像还原",
-         "界面 0.2 nm/1.1× 贴体加密 + 59 nm 深部自适应 + 1/4 双次镜像 (162,272 顶点 / 961,452 单元)",
-         "#EDE9FE", "#6D28D9"),
+        ("1", "阶段一：衬底、88° 梯形硅鳍、STI 与三步硼阱/PTS 注入",
+         "150 nm 深槽刻蚀 + (-500 MPa) STI 填槽回刻露鳍 34 nm + 180/60/15 keV 三步硼注入"),
+        ("2", "阶段二：高 k 金属栅叠层 (HKMG) 与偏移侧墙成形",
+         "0.6 nm SiO$_2$ + 2.0 nm HfO$_2$ (EOT=0.91 nm) + 4 nm TiN + 伪多晶硅栅 + 2+2 nm 侧墙"),
+        ("3", "阶段三：晶格应变注册、四向 30° Halo 晕环与超浅延伸结",
+         "4×30° 5 keV B ($8\\times10^{12}$) + 2.5 keV C 共注入抑 TED + 45° 4 keV As ($2.5\\times10^{15}$) + 750°C"),
+        ("4", "阶段四：菱形抬升 Si:C 源漏外延、激光退火与 NiSi 硅化物",
+         "40° 晶面 Si:C 外延 (As $1.5\\times10^{20}$/C $1.5\\times10^{21}$) + 12 keV As + 1100°C 激光退火 + 3.4 nm NiSi"),
+        ("5", "阶段五：后栅剥离、STIOxide 标记、贴体网格与整鳍镜像还原",
+         "界面 0.2 nm/1.1× 贴体加密 + 59 nm 深部自适应 + 1/4 双次镜像 (162,272 顶点 / 961,452 单元)"),
     ]
     y_positions = [8.6, 6.7, 4.8, 2.9, 1.0]
-    for i, ((title, desc, fc, ec), y) in enumerate(zip(stages, y_positions)):
-        box = patches.FancyBboxPatch(
-            (0.35, y), 9.3, 1.35, boxstyle="round,pad=0.12,rounding_size=0.18",
-            facecolor=fc, edgecolor=ec, linewidth=1.8
-        )
+    for i, ((num, title, desc), y) in enumerate(zip(stages, y_positions)):
+        # Crisp white engineering rectangle with uniform dark slate border
+        box = patches.Rectangle((0.15, y), 9.75, 1.35, facecolor="#FFFFFF", edgecolor="#1F2937", linewidth=1.2)
         axL.add_patch(box)
-        axL.text(0.65, y + 0.90, title, fontsize=10.2, fontweight="bold", color="#111827", va="center")
-        axL.text(0.65, y + 0.38, desc, fontsize=8.8, color="#374151", va="center")
+        # Subtle light-gray step number column on the left
+        badge = patches.Rectangle((0.15, y), 0.68, 1.35, facecolor="#F3F4F6", edgecolor="#1F2937", linewidth=1.2)
+        axL.add_patch(badge)
+        axL.text(0.49, y + 0.675, num, fontsize=11.0, fontweight="bold", color="#111827", ha="center", va="center")
+        axL.text(1.02, y + 0.90, title, fontsize=9.8, fontweight="bold", color="#111827", va="center")
+        axL.text(1.02, y + 0.38, desc, fontsize=8.1, color="#374151", va="center")
         if i < len(stages) - 1:
             axL.annotate(
-                "", xy=(5.0, y_positions[i + 1] + 1.48), xytext=(5.0, y - 0.06),
-                arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.45", color="#374151", lw=1.8)
+                "", xy=(5.0, y_positions[i + 1] + 1.37), xytext=(5.0, y - 0.02),
+                arrowprops=dict(arrowstyle="-|>,head_width=0.28,head_length=0.38", color="#1F2937", lw=1.3)
             )
 
-    # Right: Cross-Section & Key Geometric Dimensions Schematic (YZ + XZ)
+    # Right: Cross-Section & Key Geometric Dimensions Schematic (muted IEEE textbook shades)
     axR = fig.add_subplot(gs[0, 1])
     axR.set_xlim(-26, 26)
     axR.set_ylim(-25, 64)
@@ -174,47 +171,39 @@ def make_fig01():
     axR.set_title("(b) 三栅极硅鳍截面尺寸与关键工艺规范示意图", fontsize=12.5, fontweight="bold", pad=8)
 
     # STI oxide left & right (Z from -18 to 0)
-    axR.add_patch(patches.Rectangle((-22.5, -18), 45, 18, facecolor="#D1D5DB", edgecolor="#6B7280", lw=1.2, label="STI SiO$_2$ (150 nm)"))
+    axR.add_patch(patches.Rectangle((-22.5, -18), 45, 18, facecolor="#E5E7EB", edgecolor="#374151", lw=1.1))
     # Trapezoidal silicon fin + subfin
-    # W_bot = 10.30, W_top = 7.58, Hfin = 34
     fin_poly = np.array([
         [-6.4, -18], [6.4, -18],
         [5.15, 0], [3.79, 32], [2.2, 34], [-2.2, 34], [-3.79, 32], [-5.15, 0]
     ])
-    axR.add_patch(patches.Polygon(fin_poly, closed=True, facecolor="#93C5FD", edgecolor="#1D4ED8", lw=1.6, zorder=3))
+    axR.add_patch(patches.Polygon(fin_poly, closed=True, facecolor="#BFDBFE", edgecolor="#1E3A8A", lw=1.3, zorder=3))
     # Gate oxide (SiO2 0.6 nm + HfO2 2.0 nm) wrapping fin
     ox_poly = np.array([
         [-7.8, 0], [-6.4, 32.8], [-3.0, 36.6], [3.0, 36.6], [6.4, 32.8], [7.8, 0],
         [5.15, 0], [3.79, 32], [2.2, 34], [-2.2, 34], [-3.79, 32], [-5.15, 0]
     ])
-    axR.add_patch(patches.Polygon(ox_poly, closed=True, facecolor="#FDE68A", edgecolor="#D97706", lw=1.2, zorder=2))
+    axR.add_patch(patches.Polygon(ox_poly, closed=True, facecolor="#FEF08A", edgecolor="#713F12", lw=1.0, zorder=2))
     # Metal gate (TiN / Gate)
     gate_poly = np.array([
         [-14.5, 0], [-14.5, 42.5], [14.5, 42.5], [14.5, 0],
         [7.8, 0], [6.4, 32.8], [3.0, 36.6], [-3.0, 36.6], [-6.4, 32.8], [-7.8, 0]
     ])
-    axR.add_patch(patches.Polygon(gate_poly, closed=True, facecolor="#FCA5A5", edgecolor="#B91C1C", lw=1.3, alpha=0.85, zorder=1))
+    axR.add_patch(patches.Polygon(gate_poly, closed=True, facecolor="#CBD5E1", edgecolor="#334155", lw=1.1, zorder=1))
 
     # Dimension callouts
-    # Hfin = 34 nm
-    axR.annotate("", xy=(17.5, 0), xytext=(17.5, 34), arrowprops=dict(arrowstyle="<->", color="#111827", lw=1.4))
-    axR.text(18.5, 17, "$H_{\\mathrm{fin}}=34\\ \\mathrm{nm}$", fontsize=9.5, fontweight="bold", va="center")
-    # W_top = 7.58 nm
-    axR.annotate("", xy=(-3.8, 35.2), xytext=(3.8, 35.2), arrowprops=dict(arrowstyle="<->", color="#1D4ED8", lw=1.2))
-    axR.text(0, 44.3, "$W_{\\mathrm{top}}=7.58\\ \\mathrm{nm}$ (圆角 $R=2\\ \\mathrm{nm}$)", fontsize=9.0, ha="center", fontweight="bold", color="#1E3A8A")
-    # W_mid = 9.15 nm
-    axR.annotate("", xy=(-4.58, 17), xytext=(4.58, 17), arrowprops=dict(arrowstyle="<->", color="#1E3A8A", lw=1.1))
+    axR.annotate("", xy=(17.5, 0), xytext=(17.5, 34), arrowprops=dict(arrowstyle="<->", color="#111827", lw=1.2))
+    axR.text(18.5, 17, "$H_{\\mathrm{fin}}=34\\ \\mathrm{nm}$", fontsize=9.5, fontweight="bold", va="center", color="#111827")
+    axR.annotate("", xy=(-3.8, 35.2), xytext=(3.8, 35.2), arrowprops=dict(arrowstyle="<->", color="#111827", lw=1.1))
+    axR.text(0, 44.3, "$W_{\\mathrm{top}}=7.58\\ \\mathrm{nm}$ (圆角 $R=2\\ \\mathrm{nm}$)", fontsize=9.0, ha="center", fontweight="bold", color="#111827")
+    axR.annotate("", xy=(-4.58, 17), xytext=(4.58, 17), arrowprops=dict(arrowstyle="<->", color="#1E3A8A", lw=1.0))
     axR.text(0, 18.8, "$W_{\\mathrm{mid}}=9.15$", fontsize=8.2, ha="center", color="#1E3A8A", fontweight="bold")
-    # W_bot = 10.30 nm
-    axR.annotate("", xy=(-5.15, -2.5), xytext=(5.15, -2.5), arrowprops=dict(arrowstyle="<->", color="#1E3A8A", lw=1.2))
+    axR.annotate("", xy=(-5.15, -2.5), xytext=(5.15, -2.5), arrowprops=dict(arrowstyle="<->", color="#1E3A8A", lw=1.1))
     axR.text(0, -5.8, "$W_{\\mathrm{bot}}=10.30\\ \\mathrm{nm}$", fontsize=8.8, ha="center", fontweight="bold", color="#1E3A8A")
-    # Angle 88 deg
-    axR.text(-13.8, 12.0, "$\\theta_{\\mathrm{fin}}=88^\\circ$", fontsize=9.5, fontweight="bold", color="#B91C1C", ha="center")
-    # FinPitch = 45 nm
-    axR.annotate("", xy=(-22.5, -21.0), xytext=(22.5, -21.0), arrowprops=dict(arrowstyle="<->", color="#374151", lw=1.4))
-    axR.text(0, -23.3, "FinPitch $= 45\\ \\mathrm{nm}$ (1/4 仿真胞元双次镜像整鳍)", fontsize=9.0, ha="center", fontweight="bold")
+    axR.text(-13.8, 12.0, "$\\theta_{\\mathrm{fin}}=88^\\circ$", fontsize=9.3, fontweight="bold", color="#1F2937", ha="center")
+    axR.annotate("", xy=(-22.5, -21.0), xytext=(22.5, -21.0), arrowprops=dict(arrowstyle="<->", color="#111827", lw=1.2))
+    axR.text(0, -23.3, "FinPitch $= 45\\ \\mathrm{nm}$ (1/4 仿真胞元双次镜像整鳍)", fontsize=9.0, ha="center", fontweight="bold", color="#111827")
 
-    # Key spec box at top-right / bottom
     spec_txt = (
         "标称核心规范：\n"
         "$L_g = 30\\ \\mathrm{nm},\\ L_{\\mathrm{eff}} = 27.79\\ \\mathrm{nm}$\n"
@@ -225,12 +214,11 @@ def make_fig01():
     )
     axR.text(
         -25.0, 62.5, spec_txt, fontsize=8.3, va="top", ha="left", color="#111827",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F9FAFB", edgecolor="#9CA3AF", lw=1.0)
+        bbox=dict(boxstyle="square,pad=0.35", facecolor="#FFFFFF", edgecolor="#374151", lw=0.9)
     )
-    # Legend swatches
     axR.text(-14.5, -10.5, "STI SiO$_2$\n(-500 MPa)", fontsize=8.3, ha="center", color="#374151", fontweight="bold")
     axR.text(0, -13.5, "亚鳍 PTS 穿通阻挡区\n($1.67\\times10^{18}\\ \\mathrm{cm}^{-3}$)", fontsize=8.0, ha="center", color="#1E3A8A")
-    axR.text(11.0, 39.2, "TiN 金属栅", fontsize=8.5, ha="center", color="#991B1B", fontweight="bold")
+    axR.text(10.8, 39.2, "TiN 金属栅", fontsize=8.5, ha="center", color="#1F2937", fontweight="bold")
 
     fig.suptitle("Intel 22 nm 体硅 nFinFET 五阶段三维工艺路线与标称几何设计规范", fontsize=14, fontweight="bold", y=0.98)
     save_fig(fig, "fig01_intel22nm_process_flow_and_cell_schematic.png")
@@ -1045,30 +1033,49 @@ def make_fig22():
     ax1.grid(True, which="both", ls="--", alpha=0.35)
     ax1.legend(loc="upper right", fontsize=8.8, framealpha=0.94)
 
-    # Right: Clean Intel 22 nm Single-Device Dynamic FoM Dashboard Card
+    # Right: Clean IEEE-style academic three-line data summary table (zero colorful cards)
     ax2 = fig.add_subplot(gs[0, 1])
     ax2.set_xlim(0, 10)
     ax2.set_ylim(0, 10)
     ax2.axis("off")
-    ax2.set_title("(b) Intel 22 nm 标称单管动态开关与高频核心 FoM 总览", fontsize=11.8, fontweight="bold")
+    ax2.set_title("(b) Intel 22 nm 标称单管动态开关与高频核心 FoM 汇总", fontsize=11.8, fontweight="bold")
 
-    cards = [
-        ("点值延迟 $\\tau_{CV/I}$", "0.7642 ps", "0.7795 ps (等漏电)", "#DBEAFE", "#1D4ED8", (0.2, 6.8)),
-        ("电荷积分延迟 $\\tau_Q$", "0.5556 ps", "0.5667 ps (等漏电)", "#DCFCE7", "#15803D", (5.2, 6.8)),
-        ("动态开关能耗 $E_{\\mathrm{dyn}}$", "19.993 aJ/fin", "0.2631 fJ/μm", "#FEF3C7", "#B45309", (0.2, 3.6)),
-        ("能量–延迟积 EDP", "15.278 aJ·ps", "11.108 aJ·ps (积分)", "#FCE7F3", "#BE185D", (5.2, 3.6)),
-        ("寄生占比 / 密勒比", "40.58% / 18.32%", "$C_{\\mathrm{para}}=25.35$ / $C_{gd}=11.45$ aF", "#F3F4F6", "#374151", (0.2, 0.4)),
-        ("截止频率 $f_T$ / $f_{T,\\mathrm{qs}}$", "415.94 GHz", "准静态 370.69 GHz", "#EDE9FE", "#6D28D9", (5.2, 0.4)),
+    # Three-line academic table geometry
+    y_top = 8.95
+    y_hdr = 7.95
+    y_bot = 1.05
+    ax2.plot([0.15, 9.85], [y_top, y_top], color="#111827", lw=1.8)
+    ax2.plot([0.15, 9.85], [y_hdr, y_hdr], color="#111827", lw=1.0)
+    ax2.plot([0.15, 9.85], [y_bot, y_bot], color="#111827", lw=1.8)
+
+    # Column headers
+    ax2.text(0.30, 8.45, "性能指标", ha="left", va="center", fontsize=10.2, fontweight="bold", color="#111827")
+    ax2.text(5.25, 8.45, "标称单鳍值", ha="center", va="center", fontsize=10.2, fontweight="bold", color="#111827")
+    ax2.text(9.70, 8.45, "归一化 / 备注", ha="right", va="center", fontsize=10.2, fontweight="bold", color="#111827")
+
+    rows = [
+        ("零偏寄生电容 $C_{\\mathrm{para}}$", "25.35 aF/fin", "0.3336 fF/μm (占比 40.58%)"),
+        ("饱和总栅电容 $C_{gg,\\mathrm{sat}}$", "62.48 aF/fin", "0.8221 fF/μm (守恒 0.0000%)"),
+        ("饱和密勒电容 $C_{gd}$", "11.45 aF/fin", "密勒比 18.32% ($C_{gb}$ 1.44%)"),
+        ("点值延迟 $\\tau_{CV/I}$", "0.7642 ps", "0.7795 ps (等漏电口径)"),
+        ("电荷积分延迟 $\\tau_Q$", "0.5556 ps", "0.5667 ps ($Q_g = 36.34$ aC)"),
+        ("动态开关能耗 $E_{\\mathrm{dyn}}$", "19.993 aJ/fin", "0.2631 fJ/μm ($V_{dd}=0.80$ V)"),
+        ("能量–延迟积 EDP", "15.278 aJ·ps", "11.108 aJ·ps (积分口径)"),
+        ("截止频率 $f_T$", "415.94 GHz", "准静态 $f_{T,\\mathrm{qs}} = 370.69$ GHz"),
     ]
-    for title, main_val, sub_val, fc, ec, (x0, y0) in cards:
-        box = patches.FancyBboxPatch(
-            (x0, y0), 4.6, 2.7, boxstyle="round,pad=0.12,rounding_size=0.22",
-            facecolor=fc, edgecolor=ec, lw=1.8
-        )
-        ax2.add_patch(box)
-        ax2.text(x0 + 2.3, y0 + 2.15, title, ha="center", va="center", fontsize=9.8, fontweight="bold", color="#111827")
-        ax2.text(x0 + 2.3, y0 + 1.25, main_val, ha="center", va="center", fontsize=14.0, fontweight="bold", color=ec)
-        ax2.text(x0 + 2.3, y0 + 0.45, sub_val, ha="center", va="center", fontsize=8.5, color="#374151")
+    n_rows = len(rows)
+    row_h = (y_hdr - y_bot) / n_rows
+    for idx, (name, val, note) in enumerate(rows):
+        yc = y_hdr - (idx + 0.5) * row_h
+        if idx > 0:
+            ys = y_hdr - idx * row_h
+            ax2.plot([0.15, 9.85], [ys, ys], color="#E5E7EB", lw=0.7)
+        ax2.text(0.30, yc, name, ha="left", va="center", fontsize=9.4, color="#111827")
+        ax2.text(5.25, yc, val, ha="center", va="center", fontsize=9.8, fontweight="bold", color="#111827")
+        ax2.text(9.70, yc, note, ha="right", va="center", fontsize=8.8, color="#374151")
+
+    ax2.text(0.15, 0.45, "注：$W_{\\mathrm{eff}} = 76\\ \\mathrm{nm}$，$I_{\\mathrm{on,sat}} = 65.41\\ \\mu\\mathrm{A/fin}$，DC–AC 跨导偏差 $+0.07\\%$。",
+             ha="left", va="center", fontsize=8.5, color="#4B5563")
 
     fig.suptitle("Intel 22 nm 体硅 nFinFET 高频截止频率 $f_T$ 提取与动态电路综合性能总览",
                  fontsize=13.5, fontweight="bold", y=0.99)
